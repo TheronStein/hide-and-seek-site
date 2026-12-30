@@ -1,0 +1,314 @@
+# The playable classes, hiders first, in the game's own order (the roster shows
+# them in this order). Each class needs its portrait at static/img/cast/{id}.webp;
+# row is its row in static/img/faces.webp (both made by tools/build_assets.py).
+# speed is a percent of base running speed. mod_name: its name in the Doom mod,
+# when that differed.
+
+default: teleporter          # the class the panel opens on
+
+classes:
+  - id: crash
+    name: Mender
+    team: hiders
+    mod_name: Crash
+    row: 0
+    role: Medic. Heal the team and slip away with the largest vanish reserve.
+    job: Keep the group alive
+    play: Work near a route to injured allies. Use waves for one patient, pulse at close range and save energy for the field or self-heal.
+    counter: Separate the medic from the injured group. Damage interrupts Life Support.
+    health: 200
+    armor: 200
+    speed: 100
+    equipment: [Rejuvenator]
+    abilities:
+      - key: M1
+        name: Rejuvenator
+        text: Send healing waves through allies. Press Mouse 2 for a pulse that costs 35 energy. Both heal up to 100 HP.
+      - key: Q
+        name: Life Support
+        text: Heal yourself below 100 HP. Damage interrupts the channel.
+      - key: E
+        name: Energy Field
+        text: Spend two energy per point of incoming damage for eight seconds.
+      - key: Skill
+        name: Movement
+        text: Double jump. Breathe underwater. Recover up to 100 HP while still.
+  - id: blazer
+    name: Blazer
+    team: hiders
+    row: 1
+    role: Fastest hider. Dash, a marked recall, and a decoy.
+    job: Draw a chase away from teammates
+    play: Dash around a corner, send a copy ahead, then recall before the mark expires. Save one charge for the exit.
+    counter: Hold the return route and verify the runner before following a decoy.
+    health: 200
+    armor: 200
+    speed: 150
+    equipment: [Mirror Images]
+    abilities:
+      - key: M1
+        name: Mirror Images
+        text: Send a running copy ahead. Cycle its class with Mouse 2 or R.
+      - key: Q
+        name: Dash
+        text: Dash forward. Each of your three charges takes 11 seconds to recover.
+      - key: E
+        name: Recall
+        text: Mark your position. Press again within three seconds to return.
+      - key: F
+        name: Decoy
+        text: Tap F to place or remove a decoy. Hold to cloak it. Slide with Ctrl or jump at walls to climb.
+  - id: guardian
+    name: Guardian
+    team: hiders
+    row: 2
+    role: Tank. Block damage, stun up close and trade charge for repairs.
+    job: Hold a choke point
+    play: Block with shield energy, divert damage to armor, or spend charge on a close stun. Switch to green between fights to repair armor or health.
+    counter: Back out of shove range. Pressure from a second lane while the Guardian spends charge on repairs.
+    health: 200
+    armor: 300
+    speed: 100
+    equipment: [Blue Shield, Red Shield, Green Shield]
+    abilities:
+      - key: M1
+        name: Shields
+        text: Hold fire to block. Tap Mouse 2 to stun up close. Hold both to charge. Choose 1, 2 or 3.
+      - key: Q
+        name: Smoke
+        text: Drop smoke to break sight lines.
+      - key: E
+        name: Invulnerability
+        text: With 75 armor or more, divert incoming damage to armor.
+      - key: Skill
+        name: Movement
+        text: Green converts charge to armor or health. Hold jump and release for a higher leap.
+  - id: illusionist
+    name: Illusionist
+    team: hiders
+    row: 3
+    role: Turns into cover, shrinks, and leaves a copy. Grapple.
+    job: Hide in plain sight
+    play: Blend into nearby props and let the seeker pass. A clone creates a second place to check. Shrinking trades away vanish until normal size returns.
+    counter: Watch for a moving prop or a duplicate. Break suspicious copies before committing to a chase.
+    health: 200
+    armor: 200
+    speed: 100
+    equipment: [Illusions]
+    abilities:
+      - key: M1
+        name: Illusions
+        text: Copy a prop with fire or disguise yourself with Mouse 2. Aim at crates, lockers, pipes or barrels.
+      - key: Q
+        name: Disguise
+        text: Copy scenery or a seeker. Press again to return to normal.
+      - key: E
+        name: Shrink
+        text: Shrink to a quarter of your size. Press again to grow. Shrinking ends vanish.
+      - key: F
+        name: Clone
+        text: Press F to place up to three prop clones. Hold G to grapple.
+  - id: rocketeer
+    name: Rocketeer
+    team: hiders
+    mod_name: Rocket Jumper
+    row: 4
+    role: Harass seekers with stacking ice and rocket jump to high ground.
+    job: Harass from a distance
+    play: Fire ice shots down an ally’s escape lane, then spend a rocket on a clear floor shot to reach a roof. Save smoke for a blocked exit.
+    counter: Split up before the splash lands. Check the upper landing when the launcher fires downward.
+    health: 200
+    armor: 200
+    speed: 100
+    equipment: [Rocket Launcher]
+    abilities:
+      - key: M1
+        name: Rocket Launcher
+        text: Blast yourself upward or push seekers away. Mouse 2 stuns for 0.75 s. For 1 s afterward it only pushes.
+      - key: Q
+        name: Smoke
+        text: Drop a smoke canister to block vision.
+      - key: E
+        name: Ice Rockets
+        text: Five seconds of ice shots. Stack up to three hits to slow movement and cooldowns.
+      - key: Skill
+        name: Movement
+        text: Fire at your feet to rocket jump. Add Space for height, then steer above the rim.
+  - id: teleporter
+    name: Teleporter
+    team: hiders
+    row: 5
+    role: Charge a bolt and warp into its landing fog. Fire a decoy to mislead seekers.
+    job: Escape a pursuit
+    play: Plant a module ahead of time. Bait a response with a decoy bolt, then take a different firing line to escape.
+    counter: Watch the fog and the shooter. Hold the arrival point to deny a warp, or find and destroy the return module.
+    health: 200
+    armor: 200
+    speed: 100
+    equipment: [Teleport Rifle, Translocator]
+    abilities:
+      - key: M1
+        name: Teleport Rifle
+        text: Tap fire to charge. Aim until discharge, then warp when the landing fog clears. Mouse 2 fires a convincing fake.
+      - key: Q
+        name: Translocator
+        text: With 2, deploy a module or use Mouse 2 for its camera. Return to the module with this ability.
+      - key: E
+        name: Overcharge
+        text: Blink twice as fast with unlimited charges for a minute.
+      - key: Skill
+        name: Movement
+        text: You can jump higher than most classes. Use the catwalk to escape.
+  - id: hunter
+    name: Hunter
+    team: seekers
+    mod_name: Shotgunner
+    row: 6
+    role: Shotgun and chaingun. Freeze gun. Grapple.
+    job: Flush a room
+    play: Enter with the shotgun or keep pressure on a runner with sustained fire. Save freeze ammunition for a confirmed escape. Grapple to follow elevation changes.
+    counter: Change height and split at corners to make the freeze shot costly.
+    health: 100
+    armor: 100
+    speed: 100
+    equipment: [Combat Shotgun, Chaingun, Freeze Gun]
+    abilities:
+      - key: M1
+        name: Shotgun / Chaingun
+        text: Select the shotgun with 1 or chaingun with 2. Press Mouse 2 to fire the other gun. Move faster while firing.
+      - key: Q
+        name: Dual Wield
+        text: Both weapons fire together for 15 seconds.
+      - key: E
+        name: Freeze Gun
+        text: Equip six freezing shots for 20 seconds. Switch back to them with 3.
+      - key: Skill
+        name: Movement
+        text: Hold G or F to grapple. Turn into a strafe while jumping to build speed.
+  - id: scouter
+    name: Scouter
+    team: seekers
+    mod_name: Chaingunner
+    row: 7
+    role: Rail pistol, jetpack, a short radar ping.
+    job: Flush concealed routes
+    play: Use radar snapshots to choose a lane. Get a visual before firing a rail shot or placing a tracker. Use fuel to check the roof.
+    counter: Move between scans. A snapshot gets stale as soon as the hider changes direction.
+    health: 100
+    armor: 100
+    speed: 85
+    equipment: [Rail Pistol, Combat Knife]
+    abilities:
+      - key: M1
+        name: Rail Pistol / Knife
+        text: Hold Mouse 2 to aim the pistol and press Mouse 1 to fire. Radar pings every three seconds.
+      - key: Q
+        name: Hookshot
+        text: Hook a hider and pull them toward you.
+      - key: E
+        name: Tracking Device
+        text: Tag a hider with a dart for 15 seconds of long-range tracking.
+      - key: Skill
+        name: Jetpack
+        text: Jump again in midair to fly. Hold jump to climb or crouch to descend. Fuel recovers as you run on dry ground. Toggle radar with R.
+  - id: berserker
+    name: Berserker
+    team: seekers
+    row: 8
+    role: Fists. Bloodlust makes one punch fatal. Ground pound.
+    job: Force enemies out of tight spaces
+    play: Pipebomb jump over cover, slam into a group and time a forward leap or strafe rebound to close for a punch.
+    counter: Split up before the slam lands. Break sight around a corner. The Berserker can keep diving while the shockwave cools down.
+    health: 200
+    armor: 100
+    speed: 125
+    equipment: [Fists, Pipebomb]
+    abilities:
+      - key: M1
+        name: Fists / Pipebombs
+        text: Hold fire for range. Hits before floor contact explode. Mouse 2 blasts all from either slot. +1 bomb every 5 s.
+      - key: Q
+        name: Bloodlust
+        text: Gain speed and land a lethal punch for five seconds.
+      - key: E
+        name: Hammer Throw
+        text: Throw an explosive hammer.
+      - key: Skill
+        name: Ground Pound
+        text: Jump at walls to climb. Tap Ctrl midair to slam. Tap Space just before impact to leap forward, or turn into a strafe to rebound.
+  - id: terminator
+    name: Terminator
+    team: seekers
+    mod_name: Plasma Marine
+    row: 9
+    role: Cover exits for a teammate. Lob shoulder grenades and cut down runners.
+    job: Deny an exit
+    play: Cover a teammate’s exit with plasma. Bounce a shoulder grenade around cover. Use twin Devastators up close and Rail Shot at range.
+    counter: Change lanes before sustained fire traps the group.
+    health: 100
+    armor: 100
+    speed: 90
+    equipment: [Plasma Rifle]
+    abilities:
+      - key: M1
+        name: Plasma Rifle
+        text: Fire a plasma spread. Press Mouse 2 to lob a bouncing grenade from the shoulder launcher.
+      - key: Q
+        name: Devastators
+        text: Equip twin rapid-fire rocket pods for five seconds. Hold fire to alternate launchers.
+      - key: E
+        name: Rail Shot
+        text: Pierce a line of fleeing hiders with one long-range rail shot.
+      - key: Skill
+        name: Movement
+        text: Hold jump and release to leap. Double-tap a direction to dodge.
+  - id: polymorphist
+    name: Polymorphist
+    team: seekers
+    row: 10
+    role: Scout above the rooftops as Cinderwing or charge into the yard as a Minotaur.
+    job: Catch an escaping hider
+    play: Scout as Cinderwing, intercept a runner as Minotaur or risk a long cooldown on an animal curse.
+    counter: Use overhead cover against flight and narrow escape routes against the larger body.
+    health: 100
+    armor: 100
+    speed: 100
+    equipment: [Morph Shotgun]
+    abilities:
+      - key: M1
+        name: Morph Shotgun
+        text: Fire the shotgun. Press Mouse 2 to turn a hider into a pig or chicken for 9 s. Recharges in 75 s.
+      - key: Q
+        name: Cinderwing
+        text: Fly for up to 60 s. Hold jump to rise. After 15 s, press Q to return. Recovery takes 15 s.
+      - key: E
+        name: Minotaur
+        text: Transform into a Minotaur for 20 seconds. Swing a hammer and take half damage.
+      - key: Skill
+        name: Scouting
+        text: Cinderwing can scout but cannot attack. Return to your body to fight.
+  - id: tactician
+    name: Tactician
+    team: seekers
+    row: 11
+    role: Hold a busy lane with sentries and tripbombs. Pilot a scout drone from cover.
+    job: Hold busy crossings
+    play: Place a tripbomb, give the sentry a long view and scout from cover with the unarmed drone.
+    counter: Check corners for beams, break equipment or take a different crossing.
+    health: 100
+    armor: 100
+    speed: 100
+    equipment: [Machine Gun]
+    abilities:
+      - key: M1
+        name: Machine Gun
+        text: Fire the machine gun or press Mouse 2 for a focused burst. Stand still to recover 20 rounds each second.
+      - key: Q
+        name: Laser Tripbomb
+        text: Place a tripbomb on a nearby surface. You can keep three active.
+      - key: E
+        name: Sentry
+        text: Set a sentry ahead of you for 30 seconds. It needs a clear view of its target.
+      - key: F
+        name: Scout Drone
+        text: Pilot an unarmed drone for 18 s. Jump or crouch to change height. Press F to recall.

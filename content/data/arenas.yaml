@@ -1,0 +1,229 @@
+# The built-in arenas: the two cities, then the district maps, in listing order.
+# screenshot: true needs static/img/maps/{id}-640.webp and {id}-1280.webp
+# (made by tools/build_assets.py); false shows a "screenshot to come" plate.
+# flag is the hns-play launch flag. extras are more views shown under the panel.
+
+default: ashford            # the arena the panel opens on
+
+arenas:
+  - id: ashford
+    name: Ashford
+    kind: City
+    flag: "--ashford"
+    screenshot: true
+    tagline: Nine districts around the old Ashworks foundry. The city grows with the teams.
+    routes:
+      - A 1v1 uses the foundry. A default 4v2 adds one adjacent district. At 32v32 all nine open, and less recently visited neighbours open first.
+      - Visit the fish and produce stalls in Glass Market, cut through the Bluebird diner, or take the back doors of Starloop Arcade to Supernova Bowl.
+      - "Ashford Metro calls trains on the platform: the Civic, Express and Dock lines link Union Station, Tram Square, the Shipyard and more."
+      - In Hop Exchange, climb above the bank counters and follow the covered bridge into Ashford Reserve. The second vault sits beneath the clock.
+    extras:
+      - src: /static/img/maps/ashworks-640.webp
+        caption: "Ashworks: the 10.15 m skyway crosses the foundry"
+      - src: /static/img/maps/extra/starloop.webp
+        caption: Starloop rotunda
+      - src: /static/img/maps/extra/starloop-bowl.webp
+        caption: Supernova Bowl
+      - src: /static/img/maps/extra/ashford-reserve.webp
+        caption: Ashford Reserve
+  - id: cinderwick
+    name: Cinderwick
+    kind: City
+    flag: "--cinderwick"
+    screenshot: true
+    tagline: A canal town of six bridges, a sanctuary, a prison and a power station.
+    routes:
+      - Start at Town Square and follow the mint paths to the Sanctuary, Prison and Power Station. Six bridges cross the canal.
+      - Try the high crossing above the weigh house or dive beneath the east bank to reach the Baths. Climb the Sanctuary’s spiral towers for a view of the market.
+      - Press T at a switch to operate a gate or lift. Shoot a window to open a passage. Glass resets each round.
+      - A match rotates the home district among Town, Prison and Power Station. Team sizes decide which neighbours open.
+  - id: perihelion
+    name: Perihelion
+    kind: District
+    flag: "--perihelion"
+    screenshot: true
+    tagline: Shuttle gantries and a reactor in orbit.
+    routes:
+      - Cross the cargo dock through the shuttle gantries. Climb the reactor stairs into the enclosed roof tube above the coolant wells.
+  - id: fogbound
+    name: Fogbound
+    kind: District
+    flag: "--fogbound"
+    screenshot: true
+    tagline: A red suspension bridge between two waterfronts.
+    routes:
+      - Take the highway between the waterfronts. Follow the inspection galleries up through the fog to the red keeper cabins.
+  - id: midway
+    name: Moonlit Midway
+    kind: District
+    flag: "--midway"
+    screenshot: true
+    tagline: A night carnival with a Sky Wheel and a hall of mirrors.
+    routes:
+      - Leave the duck gallery for the Sky Wheel, then take the high wire across to the cannon stage.
+      - In the outer park, lose a pursuer behind the glass and painted screens of the Star Maze or climb either ramp to the lantern.
+    extras:
+      - src: /static/img/maps/extra/star-maze.webp
+        caption: The Star Maze
+  - id: sunspire
+    name: Sunspire
+    kind: District
+    flag: "--sunspire"
+    screenshot: true
+    tagline: Desert tombs, a river village and a cataract.
+    routes:
+      - Cross the rooftops at Dyers’ Gate above the village. The Night Boat and Jackal Queen tombs share a high causeway.
+      - Dive through the vaulted drains to the cataract, or swim south under the ferry.
+    extras:
+      - src: /static/img/maps/extra/sunspire-village.webp
+        caption: The village
+      - src: /static/img/maps/extra/sunspire-boat.webp
+        caption: Night Boat tomb
+      - src: /static/img/maps/extra/sunspire-queen.webp
+        caption: Jackal Queen tomb
+      - src: /static/img/maps/extra/sunspire-drain.webp
+        caption: The vaulted drains
+      - src: /static/img/maps/extra/sunspire-falls.webp
+        caption: The cataract
+  - id: crownfall
+    name: Crownfall
+    kind: District
+    flag: "--crownfall"
+    screenshot: true
+    tagline: A keep, an inn and a moat.
+    routes:
+      - Move between Crown Keep, the Copper Hart inn and the Silk House. Switch levels on the ramparts or slip into the moat.
+  - id: terminal
+    name: Terminal
+    kind: District
+    flag: "--terminal"
+    screenshot: true
+    tagline: An airport, from security to the jetway.
+    routes:
+      - Ride the up escalator through security to Gate 4. Check the back aisles of Jet Set and Last Edition or duck behind the bar at Altitude.
+      - Cross the jetway, enter the airliner and leave by its rear stairs.
+    extras:
+      - src: /static/img/maps/extra/terminal-cafe.webp
+        caption: Altitude bar
+      - src: /static/img/maps/extra/terminal-cabin.webp
+        caption: The airliner cabin
+  - id: campus
+    name: Ashford University
+    kind: District
+    flag: "--campus"
+    screenshot: true
+    tagline: A campus of towers, galleries, a garage and a stadium.
+    routes:
+      - Climb the engineering tower. Take the glazed gallery to the roof gardens, cross to the parking garage or head down to the stadium through the press gantry.
+      - Explore opens the whole campus.
+    extras:
+      - src: /static/img/maps/extra/university-roofs.webp
+        caption: Engineering tower roofs
+      - src: /static/img/maps/extra/university-gallery.webp
+        caption: The glazed gallery
+      - src: /static/img/maps/extra/university-garage.webp
+        caption: Parking garage
+      - src: /static/img/maps/extra/university-stadium.webp
+        caption: The stadium
+  - id: mansion
+    name: Blackthorn Manor
+    kind: District
+    flag: "--mansion"
+    screenshot: true
+    tagline: A manor with a secret library and a flooded vault.
+    routes:
+      - Split off at the grand staircase. Pull the book in the library to reveal a dry route through the crypt, or swim through the flooded vault beneath it.
+      - Follow the floating candles upstairs or take the staff stairs to the rose gallery and observatory.
+    extras:
+      - src: /static/img/maps/extra/blackthorn-library.webp
+        caption: The library
+  - id: cay
+    name: Coral Cay
+    kind: District
+    flag: "--cay"
+    screenshot: true
+    tagline: A beach hotel with a rooftop pool.
+    routes:
+      - Cross the hotel atrium and balconies, search the suites or slip out onto the palm-lined beach by the Shell Bar. The upper terraces lead to a swimmable rooftop pool.
+  - id: gilded-quay
+    name: Gilded Quay
+    kind: District
+    flag: "--gilded-quay"
+    screenshot: true
+    tagline: A lantern-lit fish market under a bell tower.
+    routes:
+      - Follow the floating lanterns through the fish market to the bell tower. The cloth hall and cooperage have a high crossing. Cut through the Guild Hall, turn onto a roof or dive under a quay and come up behind the search.
+  - id: ironpass
+    name: Iron Pass
+    kind: District
+    flag: "--ironpass"
+    screenshot: true
+    tagline: Two relay towers over a river.
+    routes:
+      - Run between the two relay towers on the high span. Drop into the river or take either low crossing. Take the trestle past the ore wagons to the spinning hoist wheel.
+  - id: redlight
+    name: Red Light
+    kind: District
+    flag: "--redlight"
+    screenshot: true
+    tagline: Neon, a pizzeria, a laundromat and two rival towers.
+    routes:
+      - Climb from Ghouldaddy’s Pizzeria and Whopper’s Laundromat to the brothers’ facing offices. Cross the fire escape above the quay, follow the canal below the cinema or board the last tram.
+      - Whopper’s has three walk-through washers and three dryers. Enter a drum, crouch to change machines behind the front panels, then leave through the clean side.
+    extras:
+      - src: /static/img/maps/extra/redlight-rivals.webp
+        caption: The rival towers
+      - src: /static/img/maps/extra/redlight-laundry.webp
+        caption: Whopper’s Laundromat
+      - src: /static/img/maps/extra/redlight-office.webp
+        caption: A brother’s office
+  - id: midnight-crossing
+    name: Midnight Crossing
+    kind: District
+    flag: "--midnight-crossing"
+    screenshot: false
+    tagline: An ocean liner.
+    routes:
+      - Slip between the ship’s card room, salon and royal suite, or take the crew circulation past sick bay and the galley.
+  - id: avalanche-run
+    name: Avalanche Run
+    kind: District
+    flag: "--avalanche-run"
+    screenshot: false
+    tagline: A ski lodge and hot springs.
+    routes:
+      - Ride the chairlift, duck into the lodge’s reading gallery or cut through the changing rooms at Hot Springs.
+  - id: undertow
+    name: Undertow
+    kind: District
+    flag: "--undertow"
+    screenshot: false
+    tagline: A flooded lab with a pressure floor.
+    routes:
+      - Swim up the transparent shaft to the pressure floor. The water lab, first aid room, drying bays and service ducts offer several ways back out.
+  - id: hq
+    name: Chaoscore HQ
+    kind: District
+    flag: "--hq"
+    screenshot: true
+    tagline: "The studio’s own campus: labs, a launch range and the Signal House."
+    routes:
+      - Above reception, enter the Signal House from either shuttle walk. Climb past the projected Chaoscore emblem and take the gallery bridge to the observatory.
+      - At 06 Clearwell, press T at the console to filter green brine into clean water. The glass shaft fills in 5.4 seconds.
+      - At either end of the atrium pool, press T to sink the centre bridges and raise the side crossings.
+  - id: parallax
+    name: Parallax
+    kind: District
+    flag: "--parallax"
+    screenshot: true
+    tagline: Research decks around the Aperture.
+    routes:
+      - Walk through the Aperture to the orrery, take the upper phase walkway to Mission Control or swim under the tanks. Nine lift cars connect the research decks in the full arena.
+  - id: deathrow
+    name: Death Row
+    kind: District
+    flag: "--deathrow"
+    screenshot: true
+    tagline: A prison block with a lift to Central Watch.
+    routes:
+      - Ride the Lantern Block lift to Central Watch. Circle the galleries above the cells, blast through cracked masonry, shoot out a vent grille or swim through the laundry drains.

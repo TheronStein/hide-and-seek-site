@@ -1,0 +1,143 @@
+// views/page.templ
+// System: hns-site
+// Custom pages at /{slug}, laid out by their Template: game, article, info or gallery.
+package views
+
+import (
+	"hns-site/internal/content"
+	"hns-site/internal/assets"
+)
+
+// Page renders a custom page with the layout its Template names (info for an unknown one).
+templ Page(site content.Site, p content.Page) {
+	@Layout(site, content.Meta{Title: p.Title + " · " + site.Name, Description: p.Summary, Image: p.Hero.Src}) {
+		switch p.Template {
+			case content.TemplateGame:
+				@gamePage(p)
+			case content.TemplateArticle:
+				@articlePage(p)
+			case content.TemplateGallery:
+				@galleryPage(p)
+			default:
+				@infoPage(p)
+		}
+	}
+}
+
+// gamePage: full-bleed hero art with the title over it, then body, gallery and link buttons.
+templ gamePage(p content.Page) {
+	<article class="gpage">
+		<header class="gpage__hero">
+			if !p.Hero.IsZero() {
+				@picture(p.Hero, false)
+			}
+			<div class="wrap gpage__title-block">
+				<h1 class="gpage__title">{ p.Title }</h1>
+				if p.Summary != "" {
+					<p class="gpage__tag">{ p.Summary }</p>
+				}
+			</div>
+		</header>
+		<div class="section gpage__main">
+			<div class="wrap gpage__grid">
+				@prose(p.BodyHTML)
+				<aside class="gpage__side">
+					@linkButtons(p.Links)
+				</aside>
+			</div>
+			if len(p.Gallery) > 0 {
+				<div class="wrap">
+					<ul class="grid-gallery grid-gallery--two">
+						for _, img := range p.Gallery {
+							<li>
+								@figure(img, "", true)
+							</li>
+						}
+					</ul>
+				</div>
+			}
+		</div>
+	</article>
+}
+
+// articlePage: a long-form reading column under a wide picture.
+templ articlePage(p content.Page) {
+	<article class="post">
+		<header class="post__head">
+			if !p.Hero.IsZero() {
+				<div class="post__cover">
+					@picture(p.Hero, false)
+				</div>
+			}
+			<div class="wrap wrap--narrow post__title-block">
+				<h1 class="post__title">{ p.Title }</h1>
+				if p.Summary != "" {
+					<p class="post__summary">{ p.Summary }</p>
+				}
+			</div>
+		</header>
+		<div class="wrap wrap--narrow post__body">
+			@prose(p.BodyHTML)
+			if len(p.Gallery) > 0 {
+				<ul class="grid-gallery">
+					for _, img := range p.Gallery {
+						<li>
+							@figure(img, "", true)
+						</li>
+					}
+				</ul>
+			}
+			@linkButtons(p.Links)
+		</div>
+	</article>
+}
+
+// infoPage: a plain page with a heading, summary, body and links.
+templ infoPage(p content.Page) {
+	<section class="section page-head">
+		<div class="wrap wrap--narrow">
+			<h1 class="h2">{ p.Title }</h1>
+			if p.Summary != "" {
+				<p class="lede">{ p.Summary }</p>
+			}
+		</div>
+	</section>
+	<section class="section info">
+		<div class="wrap wrap--narrow">
+			if !p.Hero.IsZero() {
+				@figure(p.Hero, "shot", false)
+			}
+			@prose(p.BodyHTML)
+			@linkButtons(p.Links)
+		</div>
+	</section>
+}
+
+// galleryPage: a heading and an image grid; each picture opens full size.
+templ galleryPage(p content.Page) {
+	<section class="section page-head">
+		<div class="wrap">
+			<h1 class="h2">{ p.Title }</h1>
+			if p.Summary != "" {
+				<p class="lede">{ p.Summary }</p>
+			}
+		</div>
+	</section>
+	<section class="section gallery">
+		<div class="wrap">
+			if p.BodyHTML != "" {
+				@prose(p.BodyHTML)
+			}
+			<ul class="grid-gallery grid-gallery--wall">
+				for _, img := range p.Gallery {
+					<li>
+						<a class="grid-gallery__open" href={ templ.URL(assets.URL(img.Src)) } hx-boost="false">
+							@figure(img, "", true)
+						</a>
+					</li>
+				}
+			</ul>
+			@linkButtons(p.Links)
+		</div>
+	</section>
+}

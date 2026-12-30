@@ -1,0 +1,398 @@
+// views/pages.templ
+// System: hns-site
+// Home page sections (hero, preview, round loop, classes, arenas, moves, history, status), the htmx panels and not-found.
+package views
+
+import (
+	"hns-site/internal/content"
+	"hns-site/internal/assets"
+)
+
+// Home is the landing page. The class and arena panels open on the given picks, so
+// /classes/{id} and /arenas/{id} work as full pages without JavaScript.
+templ Home(site content.Site, home content.HomePage, classes []content.Class, arenaList []content.Arena, class content.Class, arena content.Arena) {
+	@Layout(site, home.Meta) {
+		@hero(home.Hero)
+		@trailer(home.Trailer)
+		@howItPlays(home.Play)
+		@cast(home.Cast, classes, class)
+		@arenas(home.Arenas, arenaList, arena)
+		@moves(home.Moves)
+		@history(home.History)
+		@status(home.Status)
+	}
+}
+
+// NotFound is served with status 404 for unknown paths.
+templ NotFound(site content.Site) {
+	{{ nf := site.NotFound }}
+	@Layout(site, content.Meta{Title: nf.Title + " · " + site.Name}) {
+		<section class="section lost">
+			<div class="wrap">
+				<p class="kicker">{ nf.Kicker }</p>
+				<h1 class="h2">{ nf.Heading }</h1>
+				<p class="lede">{ nf.Text }</p>
+				<p><a class="btn btn--hazard" href="/">{ nf.Button }</a></p>
+			</div>
+		</section>
+	}
+}
+
+templ hero(h content.Hero) {
+	<section class="hero" aria-labelledby="hero-title">
+		<div class="hero__art" data-flashlight>
+			<img class="hero__dark" src={ assets.URL(h.Art.Src) } srcset={ assets.Srcset(h.Art.Srcset) } sizes={ h.Art.Sizes } width={ itoa(h.Art.Width) } height={ itoa(h.Art.Height) } fetchpriority="high" alt={ h.Art.Alt }/>
+			<img class="hero__lit" src={ assets.URL(h.Art.Src) } srcset={ assets.Srcset(h.Art.Srcset) } sizes={ h.Art.Sizes } width={ itoa(h.Art.Width) } height={ itoa(h.Art.Height) } alt="" aria-hidden="true"/>
+			if h.Hint != "" {
+				<p class="hero__hint" aria-hidden="true">{ h.Hint }</p>
+			}
+		</div>
+		@statusBar(h)
+		<div class="hero__copy wrap">
+			<h1 id="hero-title" class="hero__title">
+				<span class="sr-only">Hide and Seek: </span>
+				<span class="ice">{ h.TitleIce }</span>
+				<span class="ember">{ h.TitleEmber }</span>
+			</h1>
+			<div class="hero__side">
+				<p class="lede">{ h.Lede }</p>
+				@linkButtons(h.Links)
+			</div>
+		</div>
+	</section>
+}
+
+// statusBar is the hero's stat strip, drawn like the game's Classic status bar, with the
+// class portraits cycling in the middle as the Doom face does.
+templ statusBar(h content.Hero) {
+	<div class="sbar" role="list" aria-label="At a glance">
+		for i, s := range h.Stats {
+			if i == len(h.Stats)/2 {
+				<div class="sbar__face" aria-hidden="true"><span class="face face--cycle"></span></div>
+			}
+			<div class="sbar__panel" role="listitem">
+				<span class="sbar__num">{ s.Value }</span>
+				<span class="sbar__label">{ s.Label }</span>
+			</div>
+		}
+		if len(h.Modes) > 0 {
+			<div class="sbar__panel sbar__panel--mode" role="listitem">
+				for i, m := range h.Modes {
+					<span class={ "sbar__mode", templ.KV("sbar__mode--dim", i > 0) }>{ m }</span>
+				}
+			</div>
+		}
+	</div>
+}
+
+templ trailer(t content.Trailer) {
+	<section class="section trailer" id="trailer" aria-labelledby="trailer-title">
+		<div class="wrap trailer__grid">
+			<div>
+				@sectionHead(t.Head, "trailer-title")
+			</div>
+			<figure class="screen">
+				<video controls preload="none" playsinline poster={ assets.URL(t.Video.Poster) } width={ itoa(t.Video.Width) } height={ itoa(t.Video.Height) }>
+					<source src={ assets.URL(t.Video.Src) } type="video/mp4"/>
+				</video>
+				if t.Video.Caption != "" {
+					<figcaption>{ t.Video.Caption }</figcaption>
+				}
+			</figure>
+		</div>
+	</section>
+}
+
+templ howItPlays(p content.Play) {
+	<section class="section play" id="play" aria-labelledby="play-title">
+		<div class="wrap">
+			@sectionHead(p.Head, "play-title")
+			<ol class="loop">
+				for _, s := range p.Steps {
+					<li class="loop__step">
+						<span class="loop__n" aria-hidden="true">{ s.Number }</span>
+						<h3>{ s.Title }</h3>
+						<p>{ s.Text }</p>
+						<span class="loop__time">{ s.Clock }</span>
+					</li>
+				}
+			</ol>
+			<div class="teams">
+				for _, t := range p.Teams {
+					<article class={ "team", "team--" + string(t.Team) }>
+						<header class="team__head">
+							<img class="pixel" src={ assets.URL(t.Icon.Src) } alt="" width={ itoa(t.Icon.Width) } height={ itoa(t.Icon.Height) }/>
+							<div>
+								<p class="team__tag">{ t.Tag }</p>
+								<h3>{ t.Title }</h3>
+							</div>
+						</header>
+						<ul class="team__list">
+							for _, pt := range t.Points {
+								<li><strong>{ pt.Lead }</strong> { pt.Text }</li>
+							}
+						</ul>
+						@figure(t.Shot, "shot", true)
+					</article>
+				}
+			</div>
+			if p.Note != "" {
+				<p class="play__note">{ p.Note }</p>
+			}
+		</div>
+	</section>
+}
+
+templ cast(head content.SectionHead, classes []content.Class, selected content.Class) {
+	<section class="section cast" id="cast" aria-labelledby="cast-title">
+		<div class="wrap">
+			@sectionHead(head, "cast-title")
+			<div class="cast__grid">
+				<nav class="roster" aria-label="Classes">
+					@rosterGroup(content.Hiders, "Hiders", classesOf(classes, content.Hiders), selected)
+					@rosterGroup(content.Seekers, "Seekers", classesOf(classes, content.Seekers), selected)
+				</nav>
+				<div id="class-panel" class="class-panel" aria-live="polite">
+					@ClassPanel(selected)
+				</div>
+			</div>
+		</div>
+	</section>
+}
+
+templ rosterGroup(team content.Team, title string, classes []content.Class, selected content.Class) {
+	<div class={ "roster__group", "roster__group--" + string(team) }>
+		<h3 class="roster__title">{ title }</h3>
+		<ul class="roster__list">
+			for _, c := range classes {
+				<li>
+					<a
+						class="pick"
+						href={ classHref(c) }
+						hx-get={ "/classes/" + c.ID }
+						hx-target="#class-panel"
+						hx-swap="innerHTML"
+						hx-push-url="false"
+						data-pick
+						if c.ID == selected.ID {
+							aria-current="true"
+						}
+					>
+						<span class={ faceClass(c) } aria-hidden="true"></span>
+						<span class="pick__name">{ c.Name }</span>
+						<span class="pick__job">{ c.Job }</span>
+					</a>
+				</li>
+			}
+		</ul>
+	</div>
+}
+
+// ClassPanel is the class detail panel: swapped in by htmx from GET /classes/{id}.
+templ ClassPanel(c content.Class) {
+	<article class={ "cpanel", "cpanel--" + string(c.Team) } aria-labelledby="cpanel-name">
+		<div class="cpanel__stage">
+			<img src={ assets.URL("/static/img/cast/" + c.ID + ".webp") } width="256" height="256" alt={ c.Name + ", rendered from the game’s 3D model." }/>
+		</div>
+		<div class="cpanel__body">
+			<p class="cpanel__team">{ teamLabel(c.Team) } · { c.Job }</p>
+			<h3 class="cpanel__name" id="cpanel-name" tabindex="-1">{ c.Name }</h3>
+			if c.ModName != "" {
+				<p class="cpanel__mod">Called the { c.ModName } in the Doom mod</p>
+			}
+			<p class="cpanel__role">{ c.Role }</p>
+			<dl class="stats">
+				@statRow("Health", c.Health, maxHealth, itoa(c.Health))
+				@statRow("Armour", c.Armor, maxArmor, itoa(c.Armor))
+				@statRow("Speed", c.Speed, maxSpeed, itoa(c.Speed)+"%")
+			</dl>
+			<ul class="kit">
+				for _, a := range c.Abilities {
+					<li class="kit__row">
+						<span class="kit__key">{ a.Key }</span>
+						<div>
+							<p class="kit__name">{ a.Name }</p>
+							<p class="kit__text">{ a.Text }</p>
+						</div>
+					</li>
+				}
+			</ul>
+			<div class="tactics">
+				<div class="tactics__box">
+					<p class="tactics__label">Play it</p>
+					<p>{ c.Play }</p>
+				</div>
+				<div class="tactics__box tactics__box--counter">
+					<p class="tactics__label">Counter it</p>
+					<p>{ c.Counter }</p>
+				</div>
+			</div>
+		</div>
+	</article>
+}
+
+templ statRow(label string, value, max int, shown string) {
+	<div class="stat">
+		<dt>{ label }</dt>
+		<dd><span class="stat__bar"><span style={ meter(value, max) }></span></span><span class="stat__v">{ shown }</span></dd>
+	</div>
+}
+
+templ arenas(head content.SectionHead, list []content.Arena, selected content.Arena) {
+	<section class="section arenas" id="arenas" aria-labelledby="arenas-title">
+		<div class="wrap">
+			@sectionHead(head, "arenas-title")
+			<div id="arena-panel" class="arena-panel" aria-live="polite">
+				@ArenaPanel(selected)
+			</div>
+			<ul class="maps" aria-label="All arenas">
+				for _, a := range list {
+					<li>
+						<a
+							class={ "mapcard", templ.KV("mapcard--blank", !a.HasShot) }
+							href={ arenaHref(a) }
+							hx-get={ "/arenas/" + a.ID }
+							hx-target="#arena-panel"
+							hx-swap="innerHTML"
+							hx-push-url="false"
+							data-pick
+							if a.ID == selected.ID {
+								aria-current="true"
+							}
+						>
+							if a.HasShot {
+								<img src={ arenaImg(a, 640) } width="640" height="296" loading="lazy" alt=""/>
+							}
+							<span class="mapcard__name">{ a.Name }</span>
+							<span class="mapcard__kind">{ a.Kind }</span>
+						</a>
+					</li>
+				}
+			</ul>
+		</div>
+	</section>
+}
+
+// ArenaPanel is the arena detail panel: swapped in by htmx from GET /arenas/{id}.
+templ ArenaPanel(a content.Arena) {
+	<article class="apanel" aria-labelledby="apanel-name">
+		<div class="apanel__view">
+			if a.HasShot {
+				<img src={ arenaImg(a, 1280) } srcset={ arenaSrcset(a) } sizes="(min-width: 1100px) 700px, 100vw" width="1280" height="592" alt={ "In-game view of " + a.Name + "." }/>
+			} else {
+				<div class="apanel__blueprint" role="img" aria-label={ "No screenshot of " + a.Name + " yet." }>
+					<span>{ a.Name }</span>
+					<small>Screenshot to come</small>
+				</div>
+			}
+		</div>
+		<div class="apanel__body">
+			<p class="apanel__kind">{ a.Kind } map · <code>hns-play { a.Flag }</code></p>
+			<h3 class="apanel__name" id="apanel-name" tabindex="-1">{ a.Name }</h3>
+			<p class="apanel__tag">{ a.Tagline }</p>
+			<div class="apanel__routes">
+				<p class="apanel__label">Routes to try</p>
+				for _, r := range a.Routes {
+					<p>{ r }</p>
+				}
+			</div>
+		</div>
+		if len(a.Extras) > 0 {
+			<ul class="apanel__extras">
+				for _, s := range a.Extras {
+					<li>
+						<figure>
+							<img src={ assets.URL(s.Src) } width="800" height="370" loading="lazy" alt={ s.Caption }/>
+							<figcaption>{ s.Caption }</figcaption>
+						</figure>
+					</li>
+				}
+			</ul>
+		}
+	</article>
+}
+
+templ moves(m content.Moves) {
+	<section class="section moves" id="moves" aria-labelledby="moves-title">
+		<div class="wrap">
+			@sectionHead(m.Head, "moves-title")
+			<div class="clips">
+				for _, c := range m.Clips {
+					<figure class="clip">
+						<video muted loop playsinline preload="none" poster={ assets.URL(c.Video.Poster) } width={ itoa(c.Video.Width) } height={ itoa(c.Video.Height) } data-autoplay aria-label={ c.Video.Label }>
+							<source src={ assets.URL(c.Video.Src) } type="video/mp4"/>
+						</video>
+						<figcaption><strong>{ c.Lead }</strong> { c.Text }</figcaption>
+					</figure>
+				}
+			</div>
+			<ul class="tiles">
+				for _, t := range m.Tiles {
+					<li class="tile">
+						<p class="tile__stat">{ t.Value }<small>{ t.Unit }</small></p>
+						<h3>{ t.Title }</h3>
+						<p>{ t.Text }</p>
+					</li>
+				}
+			</ul>
+			<div class="build">
+				for _, c := range m.Cards {
+					<article class="build__card">
+						@picture(c.Image, true)
+						<div class="build__body">
+							<p class="kicker">{ c.Kicker }</p>
+							<h3>{ c.Title }</h3>
+							<p>{ c.Text }</p>
+							if c.Link.URL != "" {
+								<p><a class="more" href={ templ.URL(c.Link.URL) }>{ c.Link.Label }</a></p>
+							}
+						</div>
+					</article>
+				}
+			</div>
+		</div>
+	</section>
+}
+
+templ history(h content.History) {
+	<section class="section history" id="history" aria-labelledby="history-title">
+		<div class="wrap">
+			@sectionHead(h.Head, "history-title")
+			<ol class="timeline">
+				for _, e := range h.Eras {
+					<li class={ "era", templ.KV("era--"+e.Accent, e.Accent != "") }>
+						<p class="era__when">{ e.When }</p>
+						<div class="era__body">
+							<h3>{ e.Title }</h3>
+							<p>{ e.Text }</p>
+						</div>
+					</li>
+				}
+			</ol>
+			if h.Link.URL != "" {
+				<p class="history__more"><a class="btn btn--ghost" href={ templ.URL(h.Link.URL) }>{ h.Link.Label }</a></p>
+			}
+			@figure(h.Shot, "shot shot--wide", true)
+		</div>
+	</section>
+}
+
+templ status(s content.StatusSection) {
+	<section class="section status" id="status" aria-labelledby="status-title">
+		<div class="wrap status__grid">
+			<div>
+				@sectionHead(s.Head, "status-title")
+			</div>
+			<ul class="follow">
+				for _, f := range s.Follows {
+					<li>
+						<a class="follow__link" href={ templ.URL(f.URL) }>
+							<img class="pixel" src={ assets.URL(f.Icon.Src) } alt="" width={ itoa(f.Icon.Width) } height={ itoa(f.Icon.Height) }/>
+							<span><strong>{ f.Title }</strong> { f.Text }</span>
+						</a>
+					</li>
+				}
+			</ul>
+		</div>
+	</section>
+}

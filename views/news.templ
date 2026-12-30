@@ -1,0 +1,88 @@
+// views/news.templ
+// System: hns-site
+// News: the devlog list (/news) with post cards, and a post page (/news/{slug}) with its rich-text body.
+package views
+
+import "hns-site/internal/content"
+
+// NewsList is the devlog index, newest first.
+templ NewsList(site content.Site, posts []content.Post) {
+	{{ head := site.News }}
+	@Layout(site, content.Meta{Title: head.Title + " · " + site.Name, Description: head.Lede}) {
+		<section class="section page-head news-head">
+			<div class="wrap">
+				@sectionHead(head, "news-title")
+			</div>
+		</section>
+		<section class="section news" aria-labelledby="news-title">
+			<div class="wrap">
+				if len(posts) == 0 {
+					<p class="lede">No posts yet.</p>
+				}
+				<ul class="posts">
+					for i, p := range posts {
+						<li>
+							@postCard(p, i == 0)
+						</li>
+					}
+				</ul>
+			</div>
+		</section>
+	}
+}
+
+templ postCard(p content.Post, lead bool) {
+	<article class={ "post-card", templ.KV("post-card--lead", lead) }>
+		<a class="post-card__link" href={ postHref(p) }>
+			if !p.Cover.IsZero() {
+				<div class="post-card__cover">
+					@picture(p.Cover, !lead)
+				</div>
+			}
+			<div class="post-card__body">
+				@postMeta(p)
+				<h2 class="post-card__title">{ p.Title }</h2>
+				<p class="post-card__summary">{ p.Summary }</p>
+				<span class="more" aria-hidden="true">Read</span>
+			</div>
+		</a>
+	</article>
+}
+
+templ postMeta(p content.Post) {
+	<p class="post-meta">
+		<time datetime={ isoDate(p.Date) }>{ longDate(p.Date) }</time>
+		for _, t := range p.Tags {
+			<span class={ "tag", templ.KV("tag--placeholder", t == "Placeholder") }>{ t }</span>
+		}
+	</p>
+}
+
+// NewsPost is one post.
+templ NewsPost(site content.Site, p content.Post) {
+	@Layout(site, content.Meta{Title: p.Title + " · " + site.Name, Description: p.Summary, Image: p.Cover.Src}) {
+		<article class="post">
+			<header class="post__head">
+				if !p.Cover.IsZero() {
+					<div class="post__cover">
+						@picture(p.Cover, false)
+					</div>
+				}
+				<div class="wrap wrap--narrow post__title-block">
+					<p class="kicker"><a href="/news">{ site.News.Kicker }</a></p>
+					<h1 class="post__title">{ p.Title }</h1>
+					@postMeta(p)
+					if p.Placeholder {
+						<p class="placeholder-note">
+							@templ.Raw(site.PlaceholderNotice)
+						</p>
+					}
+				</div>
+			</header>
+			<div class="wrap wrap--narrow post__body">
+				@prose(p.BodyHTML)
+				<p class="btns"><a class="btn btn--ghost" href="/news">All news</a></p>
+			</div>
+		</article>
+	}
+}

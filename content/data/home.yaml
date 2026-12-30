@@ -1,0 +1,224 @@
+# The home page, section by section. The class roster and the arena list come
+# from classes.yaml and arenas.yaml. Images: see content/README.md (a name from
+# images.yaml, `use: name` plus the fields to change, or written out).
+# {{studio_url}} and {{mod_source_url}} are the settings in site.yaml.
+
+meta:
+  title: Hide and Seek · hiders vs seekers, from Doom mod to Godot
+hero:
+  art:
+    src: /static/img/key-art-1672.webp
+    srcset: /static/img/key-art-960.webp 960w, /static/img/key-art-1672.webp 1672w
+    sizes: "100vw"
+    width: 1672
+    height: 941
+    alt: "Key art: two armored hiders crouch behind a crate on a foundry catwalk at dusk, one breaking up into pixels as he vanishes, while two seekers search with a flashlight."
+  title_ice: Hiders vanish.
+  title_ember: Seekers hunt.
+  lede: Pit 32 hiders against 32 seekers in the standalone Godot remake. Hiders win together if anyone survives the clock. Seekers win by finding and eliminating every last one.
+  hint: Move to search
+  links:
+    - label: Watch the preview
+      url: "#trailer"
+    - label: How it plays
+      url: "#play"
+  stats:
+    - value: "32"
+      label: Hiders
+    - value: "32"
+      label: Seekers
+    - value: "12"
+      label: Classes
+    - value: "20"
+      label: Arenas
+  modes: [Godot, In development]
+trailer:
+  head:
+    kicker: Preview
+    title: Fourteen seconds in Ashworks
+    lede: "Recorded from the game pack in the foundry at the heart of Ashford: freight containers, three levels of catwalks and a skyway across the yard."
+  video:
+    src: /static/clips/ashworks-preview.mp4
+    poster: /static/clips/ashworks-preview.jpg
+    width: 1280
+    height: 720
+    caption: Ashworks preview · 0:14 · with sound
+play:
+  head:
+    kicker: How it plays
+    title: One clock. Two jobs.
+  steps:
+    - number: "01"
+      title: Hide
+      text: Hiders get 25 seconds to scatter while the seekers wait in their pen. Quick rounds give them eight.
+      clock: "0:25"
+    - number: "02"
+      title: Seek
+      text: "The pen opens and five minutes start: ninety seconds in a Quick round. Seekers sweep the arena with radar, drones, tripbombs and brute force."
+      clock: "5:00"
+    - number: "03"
+      title: Survive
+      text: Hiders win together if anyone is still standing at zero. A hider who holds two seekers at a doorway can decide the round even if they fall there.
+      clock: "0:00"
+  teams:
+    - team: hiders
+      tag: Hiders
+      title: Vanish, bait, escape
+      icon:
+        src: /static/img/hud/vanish.png
+        width: 96
+        height: 56
+      points:
+        - lead: Vanish.
+          text: Fade to a faint silhouette. Standing still leaves the faintest trace. The faster you move, the easier you are to spot, so a rocket jump gives you away more than a walk.
+        - lead: Taunt.
+          text: Press Y to win back 40% of your vanish reserve at once. It makes a sound, and nearby seeker bots can come to investigate.
+        - lead: Spend your reserve.
+          text: Every hider opens with 200 health. Healing only restores up to 100, so the extra is a reserve to spend on the escape.
+      shot:
+        use: shot-hud-hider
+        alt: "A Blazer at headquarters with the Classic status bar: ammunition, health, equipment, armour and team counts."
+        caption: Blazer at headquarters, Classic status bar
+    - team: seekers
+      tag: Seekers
+      title: Scan, corner, eliminate
+      icon:
+        src: /static/img/hud/radar.png
+        width: 79
+        height: 79
+      points:
+        - lead: Read the radar.
+          text: The Scouter’s radar samples nearby hiders every three seconds. Amber arrows on the rim point toward tagged hiders beyond normal range.
+        - lead: Lock the exits.
+          text: Tripbombs, a sentry, an unarmed scout drone, freeze shots and a shoulder grenade that bounces around cover.
+        - lead: Change shape.
+          text: Fly over rooftops as Cinderwing, charge as a Minotaur or turn a hider into a chicken for nine seconds.
+      shot:
+        use: shot-hud-seeker
+        alt: A Scouter at headquarters with the HNS corner displays and the radar in the top right.
+        caption: Scouter at headquarters, HNS corner layout and radar
+  note: Choose the size of each team. Bots fill open seats, so you can play a round on your own or bring friends.
+cast:
+  kicker: The cast
+  title: Twelve classes
+  lede: Six hiders, six seekers. The roster, balance, silhouettes and palettes come from the original mod, rebuilt as rigged 3D characters.
+arenas:
+  kicker: Arenas
+  title: Twenty places to disappear
+  lede: Two cities and eighteen district maps. Each district map has six playable sizes, and the host picks the smallest area that fits the round. Hold Tab in a match to see open ground, water and crossings.
+moves:
+  head:
+    kicker: Moves
+    title: Movement is the escape plan
+    lede: Every class can strafe jump, swim and ride launch pads. The good escapes chain them together.
+  clips:
+    - video:
+        src: /static/clips/berserker-leap.mp4
+        poster: /static/clips/berserker-leap.jpg
+        width: 960
+        height: 384
+        label: Berserker ground pound into a forward leap, at half speed.
+        loop: true
+      lead: Forward leap.
+      text: During a Berserker ground pound, tap Space in the last 75 ms before impact to carry the dive straight ahead.
+    - video:
+        src: /static/clips/teleport-rifle.mp4
+        poster: /static/clips/teleport-rifle.jpg
+        width: 960
+        height: 540
+        label: The Teleporter fires a real warp bolt and a decoy bolt.
+        loop: true
+      lead: Teleport rifle.
+      text: Charge, aim through the windup and warp when the landing fog clears. The decoy shot looks identical.
+  tiles:
+    - value: "10.5"
+      unit: m/s base
+      title: Strafe jump
+      text: Every class runs 10.5 m/s at full speed. Sweep W+D right, then W+A left, tapping jump before each landing to build past it, until cyan streaks gather at the screen edges.
+    - value: "21"
+      unit: m
+      title: Rocket jump
+      text: As Rocketeer, look straight down and fire. A close floor hit lifts you about 17 m from a standstill, or 21 m with a timed jump.
+    - value: "30"
+      unit: s air
+      title: Swim
+      text: Look down and swim to dive. Most classes hold 30 seconds of air; the Mender breathes underwater indefinitely. Watch for tunnels under buildings.
+    - value: "13"
+      unit: m cloud
+      title: Smoke
+      text: Rocketeer and Guardian can screen an escape. The cloud holds for 5.5 seconds and blocks sight for bots, drones and sentries.
+  cards:
+    - kicker: Workshop
+      title: Build an arena together
+      text: "Paint walls, decks, ramps and launch pads on a 24 × 18 grid, or fly through it in 3D. Friends can join while you work: each builder has a named cursor, a camera and an undo history. Playtest it with bots."
+      image:
+        use: shot-workshop
+        alt: The Workshop toolbar and the Switchyard floor plan on a tile grid.
+      link:
+        label: Inside the Workshop
+        url: /workshop
+    - kicker: Multiplayer
+      title: Host a room
+      text: One player hosts and up to 63 others join between rounds over a direct connection. The host runs the map, the bots and the clock. A bot takes over for anyone who leaves.
+      image:
+        use: shot-multiplayer
+        alt: The Multiplayer screen with host and join settings beside a hider on the class stage.
+    - kicker: Pet garden
+      title: Raise what you catch
+      text: Otters, gulls, hares, boars and a rare beetle hide around every map. Catch them in rounds and feed them to your creatures in the garden. Fifteen adult forms, and a Chaos form that never dies.
+      image:
+        use: shot-forms
+        alt: Cinderwing, a winged flaming emblem, and the armoured Minotaur in Ashworks.
+history:
+  head:
+    kicker: History
+    title: From Doom mod to standalone
+  eras:
+    - when: "2010"
+      title: A Doom mod
+      text: "RoSKing creates Hide and Seek as a multiplayer mod for Doom: one team hides, the other hunts. A community project from the start, with maps, sprites, sounds and testing from many contributors."
+    - when: Beta 2
+      title: Released to the public
+      text: The classes take the names they still carry. The Chaingunner becomes the Scouter, the Shotgunner the Hunter, the Plasma Marine the Terminator, Speedy the Blazer and the Rocket Jumper the Rocketeer.
+    - when: Version 1
+      title: Maps of its own
+      text: HNS01 to HNS10, ten maps built for Hide and Seek play. A custom full-screen HUD, and the Scouter trades a high jump for a jetpack and the team radar.
+    - when: Doom
+      title: "32 players total"
+      text: Hiders and seekers shared all 32 slots on the original server. It filled up every day for months.
+      accent: peak
+    - when: "2021"
+      title: Last mod release
+      text: HNS-03312021, for Zandronum.
+    - when: Now
+      title: Standalone, in Godot
+      text: The mod’s front, side and rear sprites guided the silhouettes and palettes of 18 rigged characters and creatures. Twenty arenas, bots, online rooms and a map workshop, with no Doom installation needed.
+      accent: now
+  link:
+    label: Read the mod’s story
+    url: /the-original-mod
+  shot:
+    use: shot-ashworks
+    sizes: "(min-width: 1100px) 1040px, 100vw"
+    alt: Hunter, Terminator, Guardian and Blazer posed together under neon in Ashworks.
+    caption: Hunter, Terminator, Guardian and Blazer in Ashworks
+status:
+  head:
+    kicker: Status
+    title: In development
+    lede: ChaosCore is building Hide and Seek in Godot 4. There is no public release yet. Today all twenty maps and the Workshop support local play, Explore and direct multiplayer.
+  follows:
+    - title: ChaosCore
+      text: The studio behind Hide and Seek
+      url: "{{studio_url}}"
+      icon:
+        src: /static/img/chaoscore.svg
+        width: 40
+        height: 50
+    - title: The Doom mod
+      text: Source of the original on GitHub
+      url: "{{mod_source_url}}"
+      icon:
+        src: /static/img/hud/cinderwing.png
+        width: 40
+        height: 40

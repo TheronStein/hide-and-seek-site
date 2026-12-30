@@ -1,0 +1,144 @@
+# Named images: any page, post or home.yaml field can use one by name
+#   hero: shot-workshop
+# or extend it with its own text:
+#   hero:
+#     use: shot-workshop
+#     alt: What this picture shows here.
+#     caption: Optional caption
+# shot-* are 16:9 feature screenshots (720 and 1280 wide), map-* arena views
+# (640 and 1280 wide), all made by tools/build_assets.py. width and height are
+# the size the page reserves; for a new image leave them out and they are read
+# from the file.
+
+map-ashford:
+  src: /static/img/maps/ashford-1280.webp
+  srcset: /static/img/maps/ashford-640.webp 640w, /static/img/maps/ashford-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, (min-width: 700px) 50vw, 100vw"
+  width: 1280
+  height: 592
+map-campus:
+  src: /static/img/maps/campus-1280.webp
+  srcset: /static/img/maps/campus-640.webp 640w, /static/img/maps/campus-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, (min-width: 700px) 50vw, 100vw"
+  width: 1280
+  height: 592
+map-cinderwick:
+  src: /static/img/maps/cinderwick-1280.webp
+  srcset: /static/img/maps/cinderwick-640.webp 640w, /static/img/maps/cinderwick-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, (min-width: 700px) 50vw, 100vw"
+  width: 1280
+  height: 592
+map-deathrow:
+  src: /static/img/maps/deathrow-1280.webp
+  srcset: /static/img/maps/deathrow-640.webp 640w, /static/img/maps/deathrow-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, (min-width: 700px) 50vw, 100vw"
+  width: 1280
+  height: 592
+map-fogbound:
+  src: /static/img/maps/fogbound-1280.webp
+  srcset: /static/img/maps/fogbound-640.webp 640w, /static/img/maps/fogbound-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, (min-width: 700px) 50vw, 100vw"
+  width: 1280
+  height: 592
+map-gilded-quay:
+  src: /static/img/maps/gilded-quay-1280.webp
+  srcset: /static/img/maps/gilded-quay-640.webp 640w, /static/img/maps/gilded-quay-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, (min-width: 700px) 50vw, 100vw"
+  width: 1280
+  height: 592
+map-mansion:
+  src: /static/img/maps/mansion-1280.webp
+  srcset: /static/img/maps/mansion-640.webp 640w, /static/img/maps/mansion-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, (min-width: 700px) 50vw, 100vw"
+  width: 1280
+  height: 592
+map-midway:
+  src: /static/img/maps/midway-1280.webp
+  srcset: /static/img/maps/midway-640.webp 640w, /static/img/maps/midway-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, (min-width: 700px) 50vw, 100vw"
+  width: 1280
+  height: 592
+map-parallax:
+  src: /static/img/maps/parallax-1280.webp
+  srcset: /static/img/maps/parallax-640.webp 640w, /static/img/maps/parallax-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, (min-width: 700px) 50vw, 100vw"
+  width: 1280
+  height: 592
+map-perihelion:
+  src: /static/img/maps/perihelion-1280.webp
+  srcset: /static/img/maps/perihelion-640.webp 640w, /static/img/maps/perihelion-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, (min-width: 700px) 50vw, 100vw"
+  width: 1280
+  height: 592
+map-redlight:
+  src: /static/img/maps/redlight-1280.webp
+  srcset: /static/img/maps/redlight-640.webp 640w, /static/img/maps/redlight-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, (min-width: 700px) 50vw, 100vw"
+  width: 1280
+  height: 592
+map-sunspire:
+  src: /static/img/maps/sunspire-1280.webp
+  srcset: /static/img/maps/sunspire-640.webp 640w, /static/img/maps/sunspire-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, (min-width: 700px) 50vw, 100vw"
+  width: 1280
+  height: 592
+shot-ashworks:
+  src: /static/img/shots/ashworks-1280.webp
+  srcset: /static/img/shots/ashworks-720.webp 720w, /static/img/shots/ashworks-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, 100vw"
+  width: 1280
+  height: 720
+shot-class-selection:
+  src: /static/img/shots/class-selection-1280.webp
+  srcset: /static/img/shots/class-selection-720.webp 720w, /static/img/shots/class-selection-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, 100vw"
+  width: 1280
+  height: 720
+shot-forms:
+  src: /static/img/shots/forms-1280.webp
+  srcset: /static/img/shots/forms-720.webp 720w, /static/img/shots/forms-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, 100vw"
+  width: 1280
+  height: 720
+shot-hud-hider:
+  src: /static/img/shots/hud-hider-1280.webp
+  srcset: /static/img/shots/hud-hider-720.webp 720w, /static/img/shots/hud-hider-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, 100vw"
+  width: 1280
+  height: 720
+shot-hud-seeker:
+  src: /static/img/shots/hud-seeker-1280.webp
+  srcset: /static/img/shots/hud-seeker-720.webp 720w, /static/img/shots/hud-seeker-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, 100vw"
+  width: 1280
+  height: 720
+shot-multiplayer:
+  src: /static/img/shots/multiplayer-1280.webp
+  srcset: /static/img/shots/multiplayer-720.webp 720w, /static/img/shots/multiplayer-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, 100vw"
+  width: 1280
+  height: 720
+shot-smoke-screen:
+  src: /static/img/shots/smoke-screen-1280.webp
+  srcset: /static/img/shots/smoke-screen-720.webp 720w, /static/img/shots/smoke-screen-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, 100vw"
+  width: 1280
+  height: 720
+shot-swimming:
+  src: /static/img/shots/swimming-1280.webp
+  srcset: /static/img/shots/swimming-720.webp 720w, /static/img/shots/swimming-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, 100vw"
+  width: 1280
+  height: 720
+shot-workshop:
+  src: /static/img/shots/workshop-1280.webp
+  srcset: /static/img/shots/workshop-720.webp 720w, /static/img/shots/workshop-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, 100vw"
+  width: 1280
+  height: 720
+shot-workshop-3d:
+  src: /static/img/shots/workshop-3d-1280.webp
+  srcset: /static/img/shots/workshop-3d-720.webp 720w, /static/img/shots/workshop-3d-1280.webp 1280w
+  sizes: "(min-width: 1100px) 560px, 100vw"
+  width: 1280
+  height: 720

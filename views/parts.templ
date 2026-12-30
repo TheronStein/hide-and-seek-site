@@ -1,0 +1,69 @@
+// views/parts.templ
+// System: hns-site
+// Small shared view pieces: section heads, pictures with captions, link buttons and the scoped prose body.
+package views
+
+import (
+	"hns-site/internal/content"
+	"hns-site/internal/assets"
+)
+
+// sectionHead renders a kicker, an h2 with the given id and an optional lead paragraph.
+templ sectionHead(h content.SectionHead, id string) {
+	if h.Kicker != "" {
+		<p class="kicker">{ h.Kicker }</p>
+	}
+	<h2 class="h2" id={ id }>{ h.Title }</h2>
+	if h.Lede != "" {
+		<p class="lede">{ h.Lede }</p>
+	}
+}
+
+// picture renders an image; lazy defers loading until it nears the viewport.
+templ picture(img content.Image, lazy bool) {
+	<img
+		src={ assets.URL(img.Src) }
+		if img.Srcset != "" {
+			srcset={ assets.Srcset(img.Srcset) }
+		}
+		if img.Sizes != "" {
+			sizes={ img.Sizes }
+		}
+		if img.Width > 0 {
+			width={ itoa(img.Width) }
+			height={ itoa(img.Height) }
+		}
+		if lazy {
+			loading="lazy"
+		}
+		alt={ img.Alt }
+	/>
+}
+
+// figure renders a picture with its caption when it has one.
+templ figure(img content.Image, class string, lazy bool) {
+	<figure class={ class }>
+		@picture(img, lazy)
+		if img.Caption != "" {
+			<figcaption>{ img.Caption }</figcaption>
+		}
+	</figure>
+}
+
+// linkButtons renders links as buttons: the first hazard yellow, the rest outlined.
+templ linkButtons(links []content.Link) {
+	if len(links) > 0 {
+		<p class="btns">
+			for i, l := range links {
+				<a class={ "btn", templ.KV("btn--hazard", i == 0), templ.KV("btn--ghost", i > 0) } href={ templ.URL(l.URL) }>{ l.Label }</a>
+			}
+		</p>
+	}
+}
+
+// prose renders trusted CMS HTML inside the scoped rich-text styles.
+templ prose(html string) {
+	<div class="prose">
+		@templ.Raw(html)
+	</div>
+}

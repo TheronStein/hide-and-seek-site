@@ -1,0 +1,78 @@
+// views/layout.templ
+// System: hns-site
+// Page shell shared by every page: head and social meta, the top bar with nav from content.Site, footer, scripts.
+package views
+
+import (
+	"hns-site/internal/content"
+	"hns-site/internal/assets"
+)
+
+// Layout wraps a page body. hx-boost turns same-site links into htmx swaps.
+templ Layout(site content.Site, meta content.Meta) {
+	<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<title>{ meta.Title }</title>
+			<meta name="description" content={ or(meta.Description, site.Description) }/>
+			<meta name="theme-color" content="#120d1c"/>
+			<meta property="og:type" content="website"/>
+			<meta property="og:site_name" content={ site.Name }/>
+			<meta property="og:title" content={ meta.Title }/>
+			<meta property="og:description" content={ or(meta.Description, site.Description) }/>
+			<meta property="og:image" content={ assets.URL(or(meta.Image, site.OGImage)) }/>
+			<meta name="twitter:card" content="summary_large_image"/>
+			<link rel="icon" href={ assets.URL("/static/img/icon.svg") } type="image/svg+xml"/>
+			<link rel="icon" href={ assets.URL("/static/img/favicon-32.png") } sizes="32x32" type="image/png"/>
+			<link rel="apple-touch-icon" href={ assets.URL("/static/img/apple-touch-icon.png") }/>
+			<link rel="preload" href={ assets.URL("/static/fonts/russo-one.woff2") } as="font" type="font/woff2" crossorigin/>
+			<link rel="preload" href={ assets.URL("/static/fonts/audiowide.woff2") } as="font" type="font/woff2" crossorigin/>
+			<link rel="stylesheet" href={ assets.URL("/static/style.css") }/>
+			<script src={ assets.URL("/static/htmx.min.js") } defer></script>
+			<script src={ assets.URL("/static/site.js") } defer></script>
+		</head>
+		<body hx-boost="true">
+			<a class="skip" href="#main">Skip to content</a>
+			<header class="topbar">
+				<div class="topbar__inner">
+					<a class="brand" href="/" aria-label={ site.Name + ", home" }>
+						<img src={ assets.URL("/static/img/wordmark.png") } alt="" width="178" height="13"/>
+					</a>
+					<nav class="nav" aria-label="Site">
+						for _, item := range site.Nav {
+							<a class={ templ.KV("nav__status", item.Highlight) } href={ templ.URL(item.URL) }>{ item.Label }</a>
+						}
+					</nav>
+					<details class="menu">
+						<summary><span class="menu__bars" aria-hidden="true"></span>Menu</summary>
+						<nav class="menu__panel" aria-label="Site">
+							for _, item := range site.Nav {
+								<a class={ templ.KV("nav__status", item.Highlight) } href={ templ.URL(item.URL) }>{ item.Label }</a>
+							}
+						</nav>
+					</details>
+				</div>
+			</header>
+			<main id="main">
+				{ children... }
+			</main>
+			<footer class="footer">
+				<div class="footer__inner">
+					<a class="footer__studio" href={ templ.URL(site.StudioURL) }>
+						<img src={ assets.URL("/static/img/chaoscore.svg") } alt="" width="40" height="50"/>
+						<span>
+							@templ.Raw(site.FooterStudio)
+						</span>
+					</a>
+					for _, note := range site.FooterNotes {
+						<p class="footer__note">
+							@templ.Raw(note)
+						</p>
+					}
+				</div>
+			</footer>
+		</body>
+	</html>
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Cinderwing</title>
+  <defs>
+    <linearGradient id="kiln" x2="0" y2="1">
+      <stop stop-color="#fff0ac"/><stop offset=".44" stop-color="#ffb031"/>
+      <stop offset=".73" stop-color="#f5531f"/><stop offset="1" stop-color="#a22522"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#5b8390"/><stop offset=".46" stop-color="#294353"/>
+      <stop offset=".5" stop-color="#172838"/><stop offset="1" stop-color="#10101e"/>
+    </linearGradient>
+    <g id="fin" stroke="#0c101c" stroke-width="3" stroke-linejoin="round">
+      <path d="M46 58 10 14 15 46 26 62 47 74Z" fill="url(#steel)"/>
+      <path d="M11 17 30 49 44 63 47 58Z" fill="#ffb94d" stroke="none"/>
+      <path d="M43 71 5 48 15 73 42 88Z" fill="url(#kiln)"/>
+      <path d="M38 78 16 67 9 55Z" fill="#ffe580" stroke="none"/>
+      <path d="M41 84 11 80 24 94 48 99Z" fill="url(#steel)"/>
+      <path d="M13 81 41 86 43 89 25 87Z" fill="#86c3cb" stroke="none"/>
+    </g>
+  </defs>
+  <path d="M26 2H102L126 26V102L102 126H26L2 102V26Z" fill="#101824" stroke="#8f7260" stroke-width="3"/>
+  <path d="M39 64 32 28 52 42 51 22 63 31 72 6 82 37 98 24 88 64Z" fill="url(#kiln)"/>
+  <path d="M52 55 45 39 63 47 70 22 76 47 87 39 79 55Z" fill="#fff4ac"/>
+  <use href="#fin"/><use href="#fin" transform="translate(128 0) scale(-1 1)"/>
+  <path d="M31 61 64 39 97 61 91 91 64 121 37 91Z" fill="url(#steel)" stroke="#090c15" stroke-width="4"/>
+  <path d="M34 62 64 42 94 62 64 53Z" fill="#a1cad2"/>
+  <path d="M37 86 64 99 91 86 64 119Z" fill="url(#kiln)"/>
+  <circle cx="64" cy="76" r="26" fill="url(#kiln)" stroke="#10101a" stroke-width="4"/>
+  <circle cx="64" cy="76" r="19" fill="#fff0a6" stroke="#732821" stroke-width="3"/>
+  <path d="M64 54 73 76 64 98 55 76Z" fill="#121324"/>
+  <path d="M64 64 67 76 64 88 61 76Z" fill="#ff832b"/>
+  <path d="M64 32 70 45 64 55 58 45Z" fill="#ff5623" stroke="#491d1b" stroke-width="2"/>
+</svg>

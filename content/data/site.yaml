@@ -1,0 +1,55 @@
+# Site-wide settings. See content/README.md for every field.
+
+name: Hide and Seek
+description: "Pit 32 hiders against 32 seekers across twenty arenas in ChaosCore’s standalone Godot remake of the 2010 Doom mod. Choose from twelve classes."
+og_image: /static/img/og.jpg    # social preview picture
+
+# The ChaosCore site. Content links to it as {{studio_url}}; the CHAOSCORE_URL
+# environment variable overrides it at start. This is the local preview:
+# change it to the real domain before deploying.
+studio_url: http://127.0.0.1:8290
+# The original mod's source (from projects/hns/project.toml in the ChaosCore Doom repo); {{mod_source_url}}.
+mod_source_url: https://github.com/TheronStein/HideandSeek
+
+# Fixed top bar entries. Pages with `nav: true` join them, all sorted by
+# order; highlight draws an entry as the hazard-yellow chip.
+nav:
+  - label: How it plays
+    url: /#play
+    order: 10
+  - label: Classes
+    url: /#cast
+    order: 20
+  - label: Arenas
+    url: /#arenas
+    order: 30
+  - label: News
+    url: /news
+    order: 40
+  - label: In development
+    url: /#status
+    order: 90
+    highlight: true
+
+# HTML. The footer's studio link text, then its paragraphs.
+footer_studio: A <strong>ChaosCore</strong> game
+footer_notes:
+  - Hide and Seek is in development. Screenshots, clips and renders are taken from the work-in-progress Godot build.
+  - 'Type: Russo One, Audiowide, Black Ops One and Barlow Condensed under the <a href="/static/fonts/OFL.txt">SIL Open Font License</a>. Headline lettering is the game’s own Kiln pixel type.'
+
+# Head of /news.
+news:
+  kicker: News
+  title: Devlog
+  lede: "Notes from the build: new arenas, class changes and what is coming next."
+
+# The page for addresses that do not exist.
+not_found:
+  title: Not found               # browser tab
+  kicker: 404 · Nobody here
+  heading: Whoever was here vanished.
+  text: The page you were looking for is not on this map.
+  button: Back to the start
+
+# HTML. Shown at the top of posts marked `placeholder: true`.
+placeholder_notice: "Placeholder content: this post previews the layout and will be replaced."
